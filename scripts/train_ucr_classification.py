@@ -25,7 +25,7 @@
         --lr 3e-4
     
     # 自定义配置
-    python scripts/train_ucr_classification_experiment_d.py \
+    python scripts/train_ucr_classification.py \
         --dataset Adiac \
         --num_layers 4 \
         --hidden_size 512 \
@@ -72,8 +72,8 @@ def parse_args():
     parser.add_argument("--aggregator_config", type=str, default="medium", 
                        choices=["small", "medium", "large"], 
                        help="聚合器预设配置")
-    parser.add_argument("--num_layers", type=int, default=None, help="Transformer层数（覆盖预设）")
-    parser.add_argument("--hidden_size", type=int, default=None, help="Hidden维度（覆盖预设）")
+    parser.add_argument("--num_layers", type=int, default=1, help="Transformer层数（覆盖预设）")
+    parser.add_argument("--hidden_size", type=int, default=768, help="Hidden维度（覆盖预设）")
     parser.add_argument("--num_heads", type=int, default=None, help="Attention heads（覆盖预设）")
     parser.add_argument("--ffn_dim", type=int, default=None, help="FFN维度（覆盖预设）")
     parser.add_argument("--dropout", type=float, default=0.1, help="Dropout概率")
@@ -85,8 +85,8 @@ def parse_args():
     parser.add_argument("--freeze_encoder", action="store_true", help="冻结编码器参数")
     
     # 训练相关（从头训练的最佳实践）
-    parser.add_argument("--epochs", type=int, default=50, help="训练轮数（从头训练需要更多）")
-    parser.add_argument("--batch_size", type=int, default=16, help="批次大小")
+    parser.add_argument("--epochs", type=int, default=200, help="训练轮数（从头训练需要更多）")
+    parser.add_argument("--batch_size", type=int, default=32, help="批次大小")
     parser.add_argument("--lr", type=float, default=3e-4, help="基础学习率")
     parser.add_argument("--lr_encoder", type=float, default=None, help="编码器学习率（可选）")
     parser.add_argument("--weight_decay", type=float, default=0.01, help="权重衰减")
